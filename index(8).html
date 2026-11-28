@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<title>NV Visuals — Creative Video Editor</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+ --bg:#08080d; --surface:#101017; --surface2:#15151f;
+ --white:#f6f4ef; --muted:#a6a5ad; --line:#ffffff16;
+ --accent:#a98bff; --accent2:#ff7bbd; --soft:#c7b9ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1400px,100%);margin:auto;padding:0 5vw}
+header{
+ position:fixed;z-index:99;left:0;right:0;top:0;height:74px;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 5vw;background:#08080dcc;backdrop-filter:blur(18px);
+ border-bottom:1px solid #fff1
+}
+.logo{font-family:"Space Grotesk";font-weight:700;letter-spacing:-1px;font-size:18px}
+.logo i{color:var(--accent);font-style:normal}
+nav{display:flex;gap:28px;font-size:11px;text-transform:uppercase;letter-spacing:1.8px;color:#c5c4cb}
+nav a:hover{color:var(--accent)}
+.hire{border:1px solid #fff3;padding:10px 16px;border-radius:100px;font-size:10px;letter-spacing:1.5px}
+.hero{
+ min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 75% 35%,#a98bff30,transparent 25%),
+ radial-gradient(circle at 90% 80%,#ff7bbd18,transparent 25%),
+ linear-gradient(90deg,#08080df5,#08080d80),
+ url("hero-cover.jpg") center/cover no-repeat;
+}
+.hero:before{content:"";position:absolute;width:55vw;height:55vw;border:1px solid #a98bff18;border-radius:50%;right:-22vw;top:8vw}
+.hero-content{position:relative;z-index:2;padding-top:90px;width:100%}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:4px;color:var(--soft);margin-bottom:22px}
+.hero h1{
+ font-family:"Space Grotesk";font-size:clamp(60px,10vw,145px);
+ line-height:.84;letter-spacing:-.075em;max-width:1050px;font-weight:600
+}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:1px var(--white)}
+.hero-row{display:flex;align-items:end;justify-content:space-between;margin-top:45px;gap:30px}
+.hero-desc{max-width:480px;color:var(--muted);font-size:15px;line-height:1.75}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid #fff2;background:#ffffff08;color:var(--white);padding:13px 18px;border-radius:100px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}
+.btn.primary{background:var(--white);color:#09090e;border-color:var(--white)}
+.btn:hover{transform:translateY(-2px);transition:.25s}
+.hero-meta{font-family:"Space Grotesk";font-size:12px;color:#ffffff55;letter-spacing:3px}
+
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#0c0c12}
+.ticker-track{display:flex;width:max-content;gap:45px;padding:14px 0;animation:move 25s linear infinite;font-size:10px;letter-spacing:3px;color:#aaa8b2}
+@keyframes move{to{transform:translateX(-50%)}}
+
+.section-head{display:flex;align-items:end;justify-content:space-between;padding:100px 0 34px}
+.label{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--accent);margin-bottom:14px}
+.title{font-family:"Space Grotesk";font-size:clamp(50px,7vw,95px);line-height:.82;letter-spacing:-.07em;font-weight:600}
+.count{font-size:10px;letter-spacing:2px;color:#ffffff45}
+
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.project{
+ position:relative;overflow:hidden;min-height:500px;background:#111118;
+ border-radius:20px;cursor:pointer;isolation:isolate
+}
+.project:nth-child(1){grid-column:span 7}
+.project:nth-child(2){grid-column:span 5;min-height:500px}
+.project:nth-child(3){grid-column:span 5;min-height:420px}
+.project:nth-child(4){grid-column:span 7;min-height:420px}
+.project:nth-child(5){grid-column:span 12;min-height:480px}
+.cover{position:absolute;inset:0;background:
+ linear-gradient(180deg,transparent 30%,#08080dea 100%),var(--img) center/cover no-repeat;
+ transition:transform .7s cubic-bezier(.2,.75,.2,1),filter .5s}
+.project:hover .cover{transform:scale(1.055);filter:saturate(1.18)}
+.project-info{position:absolute;left:25px;right:25px;bottom:23px;z-index:2}
+.project-cat{font-size:9px;text-transform:uppercase;letter-spacing:2.5px;color:#d2c8ff}
+.project-name{
+ font-family:"Space Grotesk";font-size:clamp(27px,3vw,45px);
+ font-weight:600;letter-spacing:-.055em;margin-top:6px
+}
+.project-action{display:inline-flex;margin-top:13px;border:1px solid #fff4;border-radius:100px;padding:8px 12px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;background:#08080d99}
+
+.about{
+ display:grid;grid-template-columns:1fr 1fr;margin-top:2px;background:var(--surface);
+ min-height:620px
+}
+.about-image{background:linear-gradient(#08080d22,#08080dcc),url("about-cover.jpg") center/cover;min-height:620px}
+.about-copy{padding:8vw;display:flex;flex-direction:column;justify-content:center}
+.about-copy h2{font-family:"Space Grotesk";font-size:clamp(42px,5.5vw,78px);line-height:.9;letter-spacing:-.065em}
+.about-copy p{color:var(--muted);line-height:1.8;max-width:500px;margin-top:25px}
+
+.process{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.step{padding:28px;min-height:210px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step-num{color:var(--accent2);font-size:10px;letter-spacing:3px}
+.step h3{font-family:"Space Grotesk";font-size:24px;margin-top:48px}
+.step p{color:var(--muted);font-size:12px;line-height:1.6;margin-top:9px}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
+.service{background:var(--surface);min-height:220px;padding:27px;transition:.3s}
+.service:hover{background:linear-gradient(135deg,#171522,#12121a)}
+.service-num{font-size:10px;color:var(--accent2);letter-spacing:2px}
+.service h3{font-family:"Space Grotesk";font-size:25px;margin-top:45px;letter-spacing:-.04em}
+.service p{font-size:12px;line-height:1.65;color:var(--muted);margin-top:10px}
+
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price{background:var(--surface);border:1px solid var(--line);padding:32px;border-radius:20px;min-height:370px}
+.price.featured{background:linear-gradient(145deg,#19152a,#111017);border-color:#a98bff55}
+.price-label{font-size:9px;letter-spacing:2px;color:var(--soft)}
+.price h3{font-family:"Space Grotesk";font-size:31px;margin-top:20px}
+.amount{font-family:"Space Grotesk";font-size:45px;font-weight:600;margin:20px 0 25px}
+.price ul{list-style:none;color:#aaa9b1;font-size:12px;line-height:2}
+.price a{display:inline-block;margin-top:24px;font-size:9px;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid #fff5;padding-bottom:6px}
+
+.contact{
+ min-height:80svh;display:flex;align-items:center;text-align:center;
+ background:
+ radial-gradient(circle at 50% 50%,#a98bff20,transparent 35%),
+ linear-gradient(#08080dcc,#08080df5),url("contact-cover.jpg") center/cover
+}
+.contact h2{font-family:"Space Grotesk";font-size:clamp(60px,11vw,155px);line-height:.78;letter-spacing:-.08em}
+.contact h2 span{color:var(--accent)}
+.contact p{max-width:500px;margin:28px auto;color:var(--muted);line-height:1.7}
+
+footer{border-top:1px solid var(--line);padding:22px 5vw;color:#6e6d76;font-size:9px;letter-spacing:2px;text-transform:uppercase;display:flex;justify-content:space-between}
+
+.modal{display:none;position:fixed;inset:0;z-index:200;background:#000e;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal video{width:min(1100px,95vw);max-height:88vh;background:#000;border-radius:12px}
+.close{position:absolute;right:24px;top:20px;width:42px;height:42px;border-radius:50%;background:#fff;color:#000;border:0;font-size:22px;cursor:pointer}
+.reveal{opacity:0;transform:translateY(22px);transition:.8s ease}
+.reveal.show{opacity:1;transform:none}
+
+@media(max-width:800px){
+ header{height:62px;padding:0 20px}.nav{display:none}.hire{padding:8px 13px}
+ .container{padding:0 20px}
+ .hero{min-height:100svh;background-position:65% center}.hero-content{padding-top:80px}
+ .hero h1{font-size:clamp(58px,17vw,100px)}
+ .hero-row{display:block;margin-top:30px}.hero-desc{font-size:13px}.hero-meta{margin-top:25px}
+ .section-head{display:block;padding:70px 0 25px}.count{margin-top:12px}
+ .work-grid{display:grid;grid-template-columns:1fr;gap:8px}.project,.project:nth-child(n){grid-column:auto;min-height:420px}
+ .project:nth-child(5){min-height:430px}
+ .about{grid-template-columns:1fr}.about-image{min-height:52svh}.about-copy{padding:65px 20px}
+ .process{grid-template-columns:1fr 1fr}.step{border-bottom:1px solid var(--line);min-height:175px}.step:nth-child(2){border-right:0}
+ .services{grid-template-columns:1fr 1fr}.service{min-height:190px;padding:22px}.service h3{font-size:21px;margin-top:35px}
+ .pricing{grid-template-columns:1fr}.price{min-height:330px}
+ .contact{min-height:75svh}.contact h2{font-size:17vw}
+ footer{display:block;text-align:center;line-height:2.2}
+}
+@media(max-width:480px){
+ .services{grid-template-columns:1fr}.process{grid-template-columns:1fr}.step{border-right:0!important}
+ .project,.project:nth-child(n){min-height:390px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a class="logo" href="#top">NV <i>VISUALS</i></a>
+<nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#pricing">Pricing</a></nav>
+<a class="hire" href="#contact">Hire Me ↗</a>
+</header>
+
+<section class="hero" id="top">
+<div class="container hero-content">
+<div class="tag reveal">Video Editor · AI Video Creator</div>
+<h1 class="reveal">EDIT<br><span class="outline">WITH</span><br>INTENT.</h1>
+<div class="hero-row reveal">
+<div><p class="hero-desc">Cinematic storytelling, sharp short-form edits and creative AI visuals — built to make your content feel impossible to ignore.</p>
+<div class="actions"><a class="btn primary" href="#work">Explore Work ↓</a><button class="btn" onclick="openVideo('showreel.mp4')">Watch Showreel ▶</button></div></div>
+<div class="hero-meta">NV / 2026</div>
+</div>
+</div>
+</section>
+
+<div class="ticker"><div class="ticker-track">NV VISUALS · VIDEO EDITING · MOTION · SOUND · COLOR · STORY · AI CREATIVE · NV VISUALS · VIDEO EDITING · MOTION · SOUND · COLOR · STORY · AI CREATIVE ·</div></div>
+
+<section id="work">
+<div class="container">
+<div class="section-head reveal"><div><div class="label">01 / Portfolio</div><h2 class="title">SELECTED<br>WORK.</h2></div><div class="count">06 PROJECTS</div></div>
+<div class="work-grid">
+<article class="project reveal" style="--img:url('instagram-cover.jpg')" onclick="openVideo('rocki.mp4')"><div class="cover"></div><div class="project-info"><div class="project-cat">01 · Short-form / Social</div><div class="project-name">Instagram Reel</div><div class="project-action">Watch Reel ▶</div></div></article>
+<article class="project reveal" style="--img:url('cinematic-cover.jpg')" onclick="openVideo('cinematic-reel.mp4')"><div class="cover"></div><div class="project-info"><div class="project-cat">02 · Story / Cinematic</div><div class="project-name">Cinematic Reel</div><div class="project-action">Watch Reel ▶</div></div></article>
+<article class="project reveal" style="--img:url('ai-cover.jpg')" onclick="openVideo('ai-reel.mp4')"><div class="cover"></div><div class="project-info"><div class="project-cat">03 · AI / Creative</div><div class="project-name">AI Reel</div><div class="project-action">Watch Reel ▶</div></div></article>
+<article class="project reveal" style="--img:url('youtube-cover.jpg')" onclick="openVideo('youtube-edit.mp4')"><div class="cover"></div><div class="project-info"><div class="project-cat">04 · YouTube / Long-form</div><div class="project-name">YouTube Edit</div><div class="project-action">Watch Video ▶</div></div></article>
+<article class="project reveal" style="--img:url('brand-cover.jpg')" onclick="openVideo('brand-promo.mp4')"><div class="cover"></div><div class="project-info"><div class="project-cat">05 · Commercial / Brand</div><div class="project-name">Brand Promo</div><div class="project-action">Watch Project ▶</div></div></article>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="about">
+<div class="about-image reveal"></div>
+<div class="about-copy reveal"><div class="label">02 / About</div><h2>NOT JUST<br>ANOTHER<br>EDITOR.</h2><p>I build edits around emotion, rhythm and attention. The goal isn't to make footage look busy — it's to make the right moment hit harder.</p><div class="actions"><a class="btn primary" href="#contact">Start a Project ↗</a></div></div>
+</div>
+</section>
+
+<section id="process">
+<div class="container">
+<div class="section-head reveal"><div><div class="label">03 / Process</div><h2 class="title">RAW<br>TO FINAL.</h2></div></div>
+<div class="process">
+<div class="step reveal"><div class="step-num">01</div><h3>SELECT</h3><p>Find the strongest moments and build the story.</p></div>
+<div class="step reveal"><div class="step-num">02</div><h3>EDIT</h3><p>Shape pacing, rhythm and structure.</p></div>
+<div class="step reveal"><div class="step-num">03</div><h3>POLISH</h3><p>Color, sound, captions and motion.</p></div>
+<div class="step reveal"><div class="step-num">04</div><h3>DELIVER</h3><p>Clean, platform-ready final output.</p></div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<div class="section-head reveal"><div><div class="label">04 / Services</div><h2 class="title">WHAT I<br>CREATE.</h2></div></div>
+<div class="services">
+<div class="service reveal"><div class="service-num">01</div><h3>Reels & Shorts</h3><p>Scroll-stopping edits with captions, music and effects.</p></div>
+<div class="service reveal"><div class="service-num">02</div><h3>YouTube Editing</h3><p>Story-driven long-form editing with clean pacing.</p></div>
+<div class="service reveal"><div class="service-num">03</div><h3>AI Video</h3><p>Creative AI visuals shaped into engaging content.</p></div>
+<div class="service reveal"><div class="service-num">04</div><h3>Cinematic Edits</h3><p>Atmosphere, color, sound and visual storytelling.</p></div>
+<div class="service reveal"><div class="service-num">05</div><h3>Brand Promos</h3><p>Short commercial videos designed to be remembered.</p></div>
+<div class="service reveal"><div class="service-num">06</div><h3>Thumbnails</h3><p>Strong visual packaging built for the click.</p></div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+<div class="section-head reveal"><div><div class="label">05 / Packages</div><h2 class="title">SIMPLE<br>PACKAGES.</h2></div></div>
+<div class="pricing">
+<div class="price reveal"><div class="price-label">STARTER</div><h3>Basic</h3><div class="amount">₹299</div><ul><li>Short edit</li><li>Cuts & music</li><li>Captions</li><li>1 revision</li></ul><a href="#contact">Choose Basic →</a></div>
+<div class="price featured reveal"><div class="price-label">MOST POPULAR</div><h3>Standard</h3><div class="amount">₹599</div><ul><li>Advanced editing</li><li>Captions & effects</li><li>Sound design</li><li>2 revisions</li></ul><a href="#contact">Choose Standard →</a></div>
+<div class="price reveal"><div class="price-label">SIGNATURE</div><h3>Premium</h3><div class="amount">₹999+</div><ul><li>Cinematic editing</li><li>Advanced effects</li><li>Color & sound</li><li>3 revisions</li></ul><a href="#contact">Choose Premium →</a></div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="label">06 / Let's Work</div>
+<h2 class="reveal">YOUR STORY.<br><span>MY EDIT.</span></h2>
+<p class="reveal">Have footage or an idea? Let's turn it into content people remember.</p>
+<div class="actions" style="justify-content:center"><a class="btn primary" href="https://wa.me/" target="_blank">WhatsApp ↗</a><a class="btn" href="https://instagram.com/nvvisuals_ai" target="_blank">Instagram ↗</a></div>
+</div>
+</section>
+
+<footer><span>© 2026 NV Visuals</span><span>Video Editor · AI Video Creator</span></footer>
+
+<div class="modal" id="modal">
+<button class="close" onclick="closeVideo()">×</button>
+<video id="player" controls playsinline></video>
+</div>
+
+<script>
+const modal=document.getElementById("modal"),player=document.getElementById("player");
+function openVideo(file){player.src=file;modal.classList.add("open");player.play().catch(()=>{})}
+function closeVideo(){player.pause();player.removeAttribute("src");player.load();modal.classList.remove("open")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeVideo()});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add("show")}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
